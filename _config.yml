@@ -1,6 +1,0 @@
-exclude:
-  - README.md
-  - build.mjs
-  - package.json
-  - package-lock.json
-  - posts/*.md

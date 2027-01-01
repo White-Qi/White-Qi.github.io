@@ -183,16 +183,10 @@ async function main() {
     await writeFile(path.join(OUT_DIR, "posts", `${post.slug}.html`), renderPost(post));
   }
 
-  for (const item of ["assets", "404.html"]) {
+  // 静态资源：样式、图片、404；posts/ 只放 md，不做复制
+  for (const item of ["assets", "images", "404.html"]) {
     const src = path.join(ROOT, item);
     if (existsSync(src)) await cp(src, path.join(OUT_DIR, item), { recursive: true });
-  }
-  // 复制 posts/ 下的图片等静态资源；跳过源文件 .md 和生成出来的 .html
-  for (const entry of entries) {
-    if (entry.name.startsWith(".")) continue;
-    const name = entry.name.toLowerCase();
-    if (entry.isFile() && (name.endsWith(".md") || name.endsWith(".html"))) continue;
-    await cp(path.join(POSTS_DIR, entry.name), path.join(OUT_DIR, "posts", entry.name), { recursive: true });
   }
 
   console.log(`built ${posts.length} post(s) → _site/`);
