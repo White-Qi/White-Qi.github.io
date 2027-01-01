@@ -4,16 +4,19 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 import { marked } from "marked";
+import markedKatex from "marked-katex-extension";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const POSTS_DIR = path.join(ROOT, "posts");
 const OUT_DIR = path.join(ROOT, "_site");
 
 const SITE = {
-  name: "白七",
+  name: "白起",
   description: "写点东西。",
-  footer: "© 2027 白七",
+  footer: "© 2027 白起",
 };
+
+marked.use(markedKatex({ throwOnError: false }));
 
 const esc = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -83,7 +86,7 @@ function postDate(relFile, mtimeMs) {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
 
-function page({ title, css, description, body }) {
+function page({ title, css, description, body, extraHead = "" }) {
   return `<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -91,7 +94,7 @@ function page({ title, css, description, body }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<link rel="stylesheet" href="${css}">
+<link rel="stylesheet" href="${css}">${extraHead}
 </head>
 <body>
 <div class="wrap">
@@ -142,10 +145,12 @@ ${post.html}
     </div>
   </article>
 `;
+  const hasMath = post.html.includes('class="katex');
   return page({
     title: `${post.title} — ${SITE.name}`,
     css: "../assets/style.css",
     description: post.excerpt,
+    extraHead: hasMath ? '\n<link rel="stylesheet" href="../assets/katex/katex.min.css">' : "",
     body,
   });
 }
@@ -187,6 +192,15 @@ async function main() {
   for (const item of ["assets", "images", "404.html"]) {
     const src = path.join(ROOT, item);
     if (existsSync(src)) await cp(src, path.join(OUT_DIR, item), { recursive: true });
+  }
+
+  // KaTeX 样式与 woff2 字体（公式在构建时渲染成 HTML，运行时不需要 JS）
+  const katexDist = path.join(ROOT, "node_modules", "katex", "dist");
+  const katexOut = path.join(OUT_DIR, "assets", "katex");
+  await mkdir(path.join(katexOut, "fonts"), { recursive: true });
+  await cp(path.join(katexDist, "katex.min.css"), path.join(katexOut, "katex.min.css"));
+  for (const f of await readdir(path.join(katexDist, "fonts"))) {
+    if (f.endsWith(".woff2")) await cp(path.join(katexDist, "fonts", f), path.join(katexOut, "fonts", f));
   }
 
   console.log(`built ${posts.length} post(s) → _site/`);

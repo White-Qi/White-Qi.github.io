@@ -7,6 +7,8 @@
     "preview": "node build.mjs && python3 -m http.server 8000 -d _site"
   },
   "dependencies": {
-    "marked": "^18.4.5"
+    "katex": "^0.16.47",
+    "marked": "^18.4.5",
+    "marked-katex-extension": "^5.1.13"
   }
 }

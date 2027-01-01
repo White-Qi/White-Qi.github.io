@@ -234,6 +234,17 @@ article h1 {
   accent-color: var(--muted);
 }
 
+.prose .katex {
+  font-size: 1.05em;
+}
+
+.prose .katex-display {
+  margin: 1.8em 0;
+  padding: 0.2em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
 /* ---------- 底部 ---------- */
 
 .site-footer {
