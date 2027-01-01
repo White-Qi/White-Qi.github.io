@@ -1,47 +1,51 @@
 # White-Qi.github.io
 
-纯静态博客，无构建步骤、无依赖。
-
-## 目录
-
-```
-index.html           文章列表（首页）
-posts/hello.html     文章模板，复制它写新文章
-assets/style.css     全部样式
-404.html             404 页
-```
+纯静态博客。源头只有 `posts/` 下的 Markdown：推上去，GitHub Actions 用 `marked` 解析渲染成 HTML，同时生成首页列表。
 
 ## 写一篇新文章
 
-1. 复制 `posts/hello.html` 为新文件，如 `posts/2027-02-01-xxx.html`，改 `<title>`、`<h1>`、日期和正文（正文放在 `<div class="prose">` 里）。
-2. 在 `index.html` 的 `<ol class="posts">` 顶部加一行：
-
-```html
-<li>
-  <time datetime="2027-02-01">2027-02-01</time>
-  <a href="posts/2027-02-01-xxx.html">标题</a>
-</li>
-```
-
+1. 在 `posts/` 下新建 `任意名字.md`，写标准 Markdown，**不用 front matter、不用 HTML**
+2. 第一行写 `# 标题`（没有一级标题时用文件名当标题）
 3. 提交并推送：
 
 ```bash
 git add . && git commit -m "post: 标题" && git push
 ```
 
-GitHub Pages 设成 `main` 分支根目录后，推送即自动发布，地址 `https://white-qi.github.io/`。
+推送后 Actions 自动构建并部署，首页无需手动编辑。
+
+约定：
+
+- **标题**：第一个 `# 一级标题`（代码块里的 `#` 不算），该行会从上文里去掉，避免与页面标题重复
+- **日期**：文件在 git 里第一次提交的日期；未提交的新文件用修改时间
+- **链接**：`posts/<文件名>.html`，文件名建议用英文/拼音，避免空格
+- **图片**：放在 `posts/` 下（如 `posts/img/a.png`），Markdown 里写相对路径 `![说明](img/a.png)`，构建时原样复制
+- 支持 GFM：表格、任务列表、删除线、围栏代码块
+
+## 目录
+
+```
+posts/*.md            文章源文件（唯一需要手写的部分）
+assets/style.css      全部样式
+404.html              404 页
+build.mjs             构建脚本：md → _site/
+.github/workflows/    Actions：npm ci + npm run build → 部署 Pages
+_site/                构建产物（gitignore）
+```
 
 ## 本地预览
 
 ```bash
-python3 -m http.server 8000
-# 浏览器打开 http://localhost:8000/
+npm install        # 首次
+npm run preview    # 构建并起 http://localhost:8000/
 ```
 
-## 改站点名 / 描述
+或只构建：`npm run build` → 看 `_site/`。
 
-`index.html` 里的 `.site-title` 和 `.site-desc`；站点名也出现在各文章 `<title>` 末尾。
+## 站点配置
 
-## 常用正文标签
+站点名、描述、页脚在 `build.mjs` 顶部的 `SITE` 里改。
 
-`<h2>` `<h3>` `<p>` `<ul>` `<ol>` `<li>` `<blockquote>` `<pre><code>` `<code>` `<a>` `<img>` `<hr>`
+## GitHub Pages 设置
+
+仓库 **Settings → Pages → Source** 选 **GitHub Actions**（workflow 里也带了 `enablement: true` 尝试自动开启）。
