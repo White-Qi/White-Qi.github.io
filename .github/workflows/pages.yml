@@ -37,8 +37,11 @@ jobs:
             "https://api.github.com/repos/${GITHUB_REPOSITORY}/pages" \
             -d '{"build_type":"workflow"}')
           echo "PATCH /pages -> $code"
-          head -c 500 /tmp/pages.json
+          head -c 300 /tmp/pages.json
           echo
+          type=$(curl -s -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/pages" | jq -r '.build_type // "unknown"')
+          echo "::notice title=Pages config::build_type=$type PATCH_HTTP=$code $(head -c 160 /tmp/pages.json | tr -d '\n')"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
