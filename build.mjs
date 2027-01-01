@@ -187,9 +187,11 @@ async function main() {
     const src = path.join(ROOT, item);
     if (existsSync(src)) await cp(src, path.join(OUT_DIR, item), { recursive: true });
   }
+  // 复制 posts/ 下的图片等静态资源；跳过源文件 .md 和生成出来的 .html
   for (const entry of entries) {
     if (entry.name.startsWith(".")) continue;
-    if (entry.isFile() && entry.name.toLowerCase().endsWith(".md")) continue;
+    const name = entry.name.toLowerCase();
+    if (entry.isFile() && (name.endsWith(".md") || name.endsWith(".html"))) continue;
     await cp(path.join(POSTS_DIR, entry.name), path.join(OUT_DIR, "posts", entry.name), { recursive: true });
   }
 
