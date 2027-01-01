@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>开篇：为什么要写博客 — 白七</title>
+<meta name="description" content="第一篇。这个博客只有一个目的：把想清楚的、没想清楚的，都写下来。">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <article>
+    <h1>开篇：为什么要写博客</h1>
+    <p class="meta">2027-01-01</p>
+
+    <div class="prose">
+<p>第一篇。这个博客只有一个目的：把想清楚的、没想清楚的，都写下来。</p>
+<p>写作是思考的延时摄影。很多念头在脑子里看着成立，落到纸面上就露馅——逻辑断了、依据缺了、定义打架了。所以这里不追求篇篇成文，只要求每篇都有下文。</p>
+<h2>写什么</h2>
+<ul>
+<li>读过的书、论文，值得记下的那两三个点</li>
+<li>做过的事，踩过的坑，以及当时的判断</li>
+<li>没答案的问题，先把问题本身写清楚</li>
+</ul>
+<h2>怎么写</h2>
+<p>在 <code>posts/</code> 下新建一个 <code>.md</code> 文件，标准 Markdown，第一行用 <code># 标题</code>。不用写 HTML，不用改首页：</p>
+<ol>
+<li>写 Markdown，第一行 <code># 标题</code></li>
+<li><code>git add . &amp;&amp; git commit -m &quot;post: 标题&quot; &amp;&amp; git push</code></li>
+<li>GitHub Actions 自动解析、生成页面和首页列表，约一分钟上线</li>
+</ol>
+<p>标题取自第一个 <code># 一级标题</code>，日期取自文件第一次提交的日期；没有一级标题时用文件名兜底。</p>
+<blockquote>
+<p>慢下来，一次只写一个点。删掉所有只是为了显得完整的句子。</p>
+</blockquote>
+<h2>关于排版</h2>
+<p>正文宽度约 41 个字符，行高 1.9，字号 17px，跟随系统深浅色。排版上能做的很少，所以每一处都尽量做对：</p>
+<pre><code class="language-js">const style = {
+  measure: &quot;41rem&quot;,
+  lineHeight: 1.9,
+  fontSize: &quot;17px&quot;,
+  theme: &quot;system&quot;,
+};
+</code></pre>
+<p>支持 GFM：表格、任务列表、删除线、围栏代码块。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>写法</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>**粗**</code></td>
+<td><strong>粗</strong></td>
+</tr>
+<tr>
+<td><code>~~删~~</code></td>
+<td><del>删</del></td>
+</tr>
+<tr>
+<td><code>[链接](https://example.com)</code></td>
+<td><a href="https://example.com">链接</a></td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><input checked="" disabled="" type="checkbox"> 写第一篇</li>
+<li><input disabled="" type="checkbox"> 写第二篇</li>
+</ul>
+<p>就这样，开始写吧。</p>
+
+      <hr>
+
+      <p><a class="back-link" href="../index.html">← 返回列表</a></p>
+    </div>
+  </article>
+
+<footer class="site-footer">
+    <span>© 2027 白七</span>
+  </footer>
+</div>
+</body>
+</html>
