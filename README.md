@@ -26,11 +26,13 @@ git add . && git commit -m "post: 标题" && git push
 
 ```
 posts/*.md            文章源文件（唯一需要手写的部分）
+posts/*.html          自动生成的页面（勿手改，构建时重写）
+index.html            自动生成的文章列表（勿手改，构建时重写）
 assets/style.css      全部样式
 404.html              404 页
 build.mjs             构建脚本：md → _site/
-.github/workflows/    Actions：npm ci + npm run build → 部署 Pages
-_site/                构建产物（gitignore）
+.github/workflows/    Actions：构建后把生成页提交回 main，Pages 自动发布
+_site/                本地预览产物（gitignore）
 ```
 
 ## 本地预览
@@ -48,4 +50,6 @@ npm run preview    # 构建并起 http://localhost:8000/
 
 ## GitHub Pages 设置
 
-仓库 **Settings → Pages → Source** 选 **GitHub Actions**（workflow 里也带了 `enablement: true` 尝试自动开启）。
+仓库 **Settings → Pages** 保持 **Source: Deploy from a branch → `main` / `/(root)`**。
+
+构建后 Pages 直接托管分支根目录：`index.html` 和 `posts/*.html` 由 Actions 提交（提交信息 `site: rebuild`），不需要任何其他配置。
